@@ -1,0 +1,18 @@
+# IntelliJ IDEA
+.idea/
+out/
+*.class
+
+# Other Java build tools and IDEs
+bin/
+target/
+build/
+.gradle/
+*.jar
+*.war
+*.ear
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
