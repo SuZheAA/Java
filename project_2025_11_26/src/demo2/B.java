@@ -1,0 +1,10 @@
+package demo2;
+
+class B {
+    public B(){
+        func();
+    }
+    public void func() {
+        System.out.println("B.func()");
+    }
+}
