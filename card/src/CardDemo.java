@@ -19,7 +19,7 @@ public class CardDemo {
     public void shuffle(List<Card> cardList){
         Random random = new Random();
         for(int i = cardList.size()-1; i > 0; i--){
-            int index = random.nextInt(i);
+            int index = random.nextInt(i + 1); // [0, i]，允许这张牌留在原位，洗牌才均匀
             swap(cardList,i,index);
         }
     }

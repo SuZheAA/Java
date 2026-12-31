@@ -9,6 +9,10 @@ public class TestHeap {
     }
 
     public void initElem(int[] array){
+        if(array.length > this.elem.length){
+            this.elem = new int[array.length];
+        }
+        this.usedSize = 0;
         for(int i = 0; i < array.length; i++){
             this.elem[i] = array[i];
             this.usedSize++;

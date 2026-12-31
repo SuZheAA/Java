@@ -18,7 +18,7 @@ public class HashBuck2<K, V>{
 
     public void push(K key, V val){
         int hashcode = key.hashCode();
-        int index = hashcode % array.length;
+        int index = Math.floorMod(hashcode, array.length); // hashCode 可能为负
 
         Node<K, V> cur = array[index];
         while(cur != null){
@@ -33,11 +33,33 @@ public class HashBuck2<K, V>{
         node.next = array[index];
         array[index] = node;
         usedSize++;
+        if(doLoadFactor() >= DEFAULT_LOAD_FACTOR){
+            resize();
+        }
+    }
+
+    private void resize(){
+        Node<K, V>[] newArray = (Node<K, V>[]) new Node[array.length * 2];
+        for(int i = 0; i < array.length; i++){
+            Node<K, V> cur = array[i];
+            while(cur != null){
+                int newIndex = Math.floorMod(cur.key.hashCode(), newArray.length);
+                Node<K, V> curN = cur.next;
+                cur.next = newArray[newIndex];
+                newArray[newIndex] = cur;
+                cur = curN;
+            }
+        }
+        array = newArray;
+    }
+
+    private double doLoadFactor(){
+        return usedSize * 1.0 / array.length;
     }
 
     public V getVal(K key){
         int hashcode = key.hashCode();
-        int index = hashcode % array.length;
+        int index = Math.floorMod(hashcode, array.length); // hashCode 可能为负
 
         Node<K, V> cur = array[index];
         while(cur != null){

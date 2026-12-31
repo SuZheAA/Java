@@ -55,8 +55,8 @@ public class BinaryTree {
         if(root == null){
             return;
         }
-        postOrder(root.right);
         postOrder(root.left);
+        postOrder(root.right);
         System.out.print(root.val + " ");
     }
 

@@ -33,6 +33,8 @@ public class MyQueue {
         first = first.next;
         if(first != null){
             first.prev = null;
+        }else{
+            last = null;
         }
         usedSize--;
         return val;

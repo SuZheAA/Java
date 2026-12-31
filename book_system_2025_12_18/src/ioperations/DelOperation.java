@@ -29,7 +29,9 @@ public class DelOperation implements IOperation {
                 Book book = bookList.getBook(i + 1);
                 bookList.setBook(i, book);
             }
+            bookList.setBook(currentSize - 1, null);
             bookList.setUsedSize(currentSize - 1);
+            System.out.println("删除成功");
         }
     }
 }
