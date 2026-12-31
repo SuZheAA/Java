@@ -1,4 +1,4 @@
-public abstract class MySingleList implements IList{
+public class MySingleList implements IList{
     static class ListNode {
         public int val;
         public ListNode next;
@@ -74,6 +74,7 @@ public abstract class MySingleList implements IList{
         }
         if(head.val == key){
             head = head.next;
+            return;
         }
         ListNode cur = findNodeOfKey(key);
         if(cur == null){

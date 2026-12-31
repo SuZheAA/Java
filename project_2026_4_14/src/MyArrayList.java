@@ -82,8 +82,9 @@ public class MyArrayList implements IList {
 
     @Override
     public void set(int pos, int value) {
-        if(isEmpty() && checkPos2(pos)){
+        if(!checkPos2(pos)){
             System.out.println("ERROR");
+            return;
         }
         array[pos] = value;
     }
@@ -93,7 +94,7 @@ public class MyArrayList implements IList {
         if(!isEmpty()){
             int pos = indexOf(toRemove);
             if(pos != -1){
-                for(int i = 0; i < this.usedSize - 1; i++){
+                for(int i = pos; i < this.usedSize - 1; i++){
                     array[i] = array[i + 1];
                 }
                 this.usedSize--;

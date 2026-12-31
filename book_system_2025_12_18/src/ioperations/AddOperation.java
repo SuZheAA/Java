@@ -12,6 +12,7 @@ public class AddOperation implements IOperation {
         int currentSize = bookList.getUsedSize();
         if(currentSize == bookList.getBooks().length){
             System.out.println("书架满了");
+            return;
         }
         Scanner scanner=new Scanner(System.in);
         System.out.println("请输入图书的名字： ");

@@ -16,12 +16,12 @@ public class HashBuck {
     public static final double DEFAULT_LOAD_FACTOR = 0.75f;
 
     public void push(int key, int val){
-        int index = key % array.length;
+        int index = Math.floorMod(key, array.length); // key 可能为负，% 会得到负下标
         Node cur = array[index];
         while(cur != null){
             if(cur.key == key){
                 cur.val = val;
-                break;
+                return;
             }
             cur = cur.next;
         }
@@ -39,7 +39,7 @@ public class HashBuck {
         for(int i = 0; i < array.length; i++){
             Node cur = array[i];
             while(cur != null){
-                int newIndex = cur.key % newArray.length;
+                int newIndex = Math.floorMod(cur.key, newArray.length);
                 Node curN = cur.next;
                 cur.next = newArray[newIndex];
                 newArray[newIndex] = cur;
@@ -54,7 +54,7 @@ public class HashBuck {
     }
 
     public int getVal(int key){
-        int index = key % array.length;
+        int index = Math.floorMod(key, array.length); // key 可能为负，% 会得到负下标
         Node cur = array[index];
         while(cur != null){
             if(cur.key == key){

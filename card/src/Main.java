@@ -10,7 +10,7 @@ public class Main {
 
         List<List<Card>> card = carddemo.play(cardList);
         for(int i = 0; i < card.size(); i++){
-            System.out.println("第" + (i + 1) + "的人的牌：" + card.get(i));
+            System.out.println("第" + (i + 1) + "个人的牌：" + card.get(i));
         }
     }
 }

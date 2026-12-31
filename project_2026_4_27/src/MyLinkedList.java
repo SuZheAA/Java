@@ -85,12 +85,14 @@ public class MyLinkedList implements IList {
     @Override
     public void remove(int key) {
         ListNode cur = head;
-        while(cur.next != null){
+        while(cur != null){
             if(cur.val == key) {
                 if (cur == head) {
                     head = head.next;
                     if (head != null) {
                         head.prev = null;
+                    } else {
+                        last = null;
                     }
                 } else {
                     cur.prev.next = cur.next;
@@ -109,12 +111,14 @@ public class MyLinkedList implements IList {
     @Override
     public void removeAllKey(int key) {
         ListNode cur = head;
-        while(cur.next != null){
+        while(cur != null){
             if(cur.val == key) {
                 if (cur == head) {
                     head = head.next;
                     if (head != null) {
                         head.prev = null;
+                    } else {
+                        last = null;
                     }
                 } else {
                     cur.prev.next = cur.next;
@@ -156,7 +160,7 @@ public class MyLinkedList implements IList {
     public void display() {
         ListNode cur = head;
         while(cur != null){
-            System.out.println(cur.val + " ");
+            System.out.print(cur.val + " ");
             cur = cur.next;
         }
         System.out.println();
