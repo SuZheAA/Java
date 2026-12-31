@@ -13,12 +13,13 @@ public class BorrowOperation implements IOperation {
         String name = scanner.nextLine();
         int currentSize = bookList.getUsedSize();
         for(int i = 0; i < currentSize; i++){
-            if(bookList.getBook(i).isBorrowed()){
-                System.out.println("此书已被借阅");
-                return;
-            }
+            // 先确认是要借的那本书，再判断它是否已被借出
             if(bookList.getBook(i).getName().equals(name)){
                 System.out.println("找到了这本书");
+                if(bookList.getBook(i).isBorrowed()){
+                    System.out.println("此书已被借阅");
+                    return;
+                }
                 bookList.getBook(i).setBorrowed(true);
                 System.out.println("借阅成功");
                 return;

@@ -16,6 +16,10 @@ public class ReturnOperation implements IOperation {
         for(int i = 0; i < currentSize; i++){
             Book book = bookList.getBook(i);
             if(book.getName().equals(name)){
+                if(!book.isBorrowed()){
+                    System.out.println("这本书没有被借出，无需归还");
+                    return;
+                }
                 book.setBorrowed(false);
                 System.out.println("归还成功");
                 return;

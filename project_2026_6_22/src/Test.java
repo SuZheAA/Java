@@ -57,7 +57,7 @@ public class Test {
         }
         System.out.println("==================");
         SuitComparator suitComparator = new SuitComparator();
-        if(suitComparator.compare(card1, card2) == 0){
+        if(suitComparator.compare(card1, card2) > 0){
             System.out.println("card1 > card2");
         }else{
             System.out.println("card1 <= card2");

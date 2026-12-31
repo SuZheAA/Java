@@ -1,7 +1,7 @@
 class myArray<E>{
     public Object[] array = new Object[10];
 
-    public void setValue(int pos, Object val){
+    public void setValue(int pos, E val){
         array[pos] = val;
     }
 

@@ -12,7 +12,7 @@ public class Computer {
         if(usb instanceof Mouse){
             Mouse mouse = (Mouse) usb;
             mouse.click();
-        }else{
+        }else if(usb instanceof KeyBoard){
             KeyBoard keyboard = (KeyBoard) usb;
             keyboard.Tap();
         }

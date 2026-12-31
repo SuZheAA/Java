@@ -10,6 +10,6 @@ public class Animal {
     }
 
     public void eat() {
-        System.out.println(this.name + "is eating......");
+        System.out.println(this.name + " is eating......");
     }
 }

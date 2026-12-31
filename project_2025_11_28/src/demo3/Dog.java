@@ -25,7 +25,11 @@ public class Dog extends Animal implements IRunning, ISwimming{
         System.out.println("Dog.swim()......");
     }
 
+    @Override
     public boolean equals(Object obj){
+        if(obj == null || getClass() != obj.getClass()){
+            return false;
+        }
         Dog dog = (Dog)obj;
         return this.name.equals(dog.name) && this.age == dog.age;
     }

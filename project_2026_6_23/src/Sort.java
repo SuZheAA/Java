@@ -142,6 +142,9 @@ public class Sort {
     }
 
     public static void quickNor(int[] array, int start, int end){
+        if(start >= end){
+            return;
+        }
 
         Deque<Integer> stack = new ArrayDeque<>();
         int pivot = partitionHole(array, start, end);
@@ -337,7 +340,7 @@ public class Sort {
             for(int i = 0; i < array.length; i = i + gap * 2){
                 int left = i;
                 int mid = left + gap - 1;
-                if(mid > array.length){
+                if(mid >= array.length){
                     mid = array.length - 1;
                 }
                 int right = mid + gap;
@@ -352,6 +355,9 @@ public class Sort {
     }
 
     public static void countSort(int[] array) {
+        if(array.length == 0){
+            return;
+        }
         int maxVal = array[0];
         int minVal = array[0];
         for(int i = 1; i < array.length; i++){
@@ -372,7 +378,6 @@ public class Sort {
         for(int i = 0; i < count.length; i++){
             while(count[i] != 0){
                 array[index++] = i + minVal;
-                index++;
                 count[i]--;
             }
         }
